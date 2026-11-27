@@ -1,0 +1,10 @@
+steps:
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args: ["functions", "deploy", "s1-weather", "--gen2",
+           "--region=us-central1", "--runtime=python312",
+           "--entry-point=weather", "--trigger-http", "--source=.",
+           "--service-account=s1-weather-runtime@kfupm-261-team-b.iam.gserviceaccount.com",
+           "--set-secrets=OPENWEATHER_API_KEY=openweather-api-key:1"]
+options:
+  logging: CLOUD_LOGGING_ONLY
